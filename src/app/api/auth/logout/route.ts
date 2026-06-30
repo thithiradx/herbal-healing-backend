@@ -10,8 +10,8 @@ export async function POST() {
   // Clear the cookie by setting it expired
   response.cookies.set("token", "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
     maxAge: 0,
     path: "/",
   });
